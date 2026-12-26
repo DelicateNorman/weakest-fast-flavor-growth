@@ -1,0 +1,378 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage{amsmath,amsthm,newtxtext,newtxmath}
+\renewcommand{\sfdefault}{cmss}
+\usepackage{xcolor,fancyhdr,microtype,booktabs}
+\definecolor{ink}{HTML}{16304A}\definecolor{green}{HTML}{00685E}
+\usepackage[colorlinks,urlcolor=green,linkcolor=green,citecolor=green,
+pdftitle={Minimum peak growth of fast neutrino modes},pdfauthor={Xinglang Zhang and Zhiqing Cui}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\fontfamily{cmss}\selectfont\small\color{green}NEUTRINO ASTROPHYSICS \quad / \quad FAST MODES}
+\fancyhead[R]{\fontfamily{cmss}\selectfont\small\color{ink}Zhang and Cui \quad / \quad 26 December 2026}
+\fancyfoot[R]{\fontfamily{cmss}\selectfont\color{green}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}\raggedbottom
+\newcommand{\page}[1]{\clearpage{\LARGE\bfseries\color{ink}#1\par}\medskip}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{green}#1\par}}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\DeclareMathOperator{\erf}{erf}\DeclareMathOperator{\erfc}{erfc}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+{\huge\bfseries\color{ink}Minimum peak growth of fast neutrino modes\par}
+{\large\color{green}Does the first exponentially small correction have a constant prefactor?\par}
+Xinglang Zhang \quad Independent Researcher\hfill Zhiqing Cui \quad HKUST
+
+\subt{1 \quad The physical question}
+Transport moments can constrain a flavor instability even if the angular distribution is unresolved. Here the distribution first takes the least favorable allowed form and the instability is then free to choose its fastest real axial wave number. The distinction between the two optimizations matters. A distribution that suppresses one mode can move the growth to another scale.
+
+Consider the linear collisionless fast limit of two flavors. Set the self-interaction scale to one and neglect the vacuum frequency. Assume axial symmetry in the frozen background and the perturbation. Let $v$ be the cosine with the axis. The electron neutrino population is a probability $h$ on $[0,1]$ and the antineutrinos have its reflection. Other contributions cancel. Write $G=h-h^{\rm refl}$ as a signed measure on $[-1,1]$. Atoms, including a shared population at zero, are allowed. Fix
+\[
+ 0<m<1/2,\qquad \int v\dd h=m,\qquad \int v^2\dd h=m/2 .
+\]
+A growing mode has $k\in\R$, $\Im\omega>0$ and a nonzero function $S$ in $L^2(h+h^{\rm refl})$ satisfying almost everywhere
+\[
+ (kv-\omega)S(v)=\int (1-vw)S(w)\dd G(w).
+\]
+The real diagonal potentials have been shifted out. Define
+\[
+ \Gamma(h)=\sup_{k,\omega,S}\Im\omega,\qquad
+ Y_m=\inf_h\Gamma(h)/m,\qquad y=\inf_{0<m<1/2}Y_m.
+\]
+Only temporal growth of the axial, azimuthally invariant branch is considered. No bound is placed on $|k|$.
+
+\textbf{Open question.} Are there constants $\kappa>0$ and $0<C<\infty$ such that
+\[
+ Y_m-y\ \sim\ C\exp(-\kappa/m)\quad\text{as }m\downarrow0?
+\]
+We prove below that $Y_m-y>0$ and the exponential rate $\kappa$ exists. The unresolved part is the prefactor. The small-flux limit is singular because the number of angular beams required by a minimizing distribution tends to infinity.
+
+\page{2 \quad Reduction to a positive scalar constraint}
+Write $z=\omega^2$ and $A_j=\int_0^1 v^{1+j}(k^2v^2-z)^{-1}\dd h$. For $\Im\omega>0$ the denominator has no zero. With $I_j=\int v^j(kv-\omega)^{-1}\dd G$ the two unknown moments $\int S\dd G,\int vS\dd G$ give the necessary and sufficient equation
+\[
+ (1-I_0)(1+I_2)+I_1^2=0 .
+\]
+Indeed a nonzero null vector gives the mode by division by $kv-\omega$, and a mode with both moments zero would vanish. Since $I_0=2kA_0$, $I_1=2\omega A_0$, $I_2=2kA_2$ and $k^2 A_2-z A_0=m$, the equation reduces to
+\[
+ 1=\int_0^1\frac{v(4m+2k(1-v^2))}{k^2v^2-z}\dd h(v).                \tag{1}
+\]
+In particular $k=0$ always gives growth $2m$.
+
+The right side cannot be one at nonreal $z$ if the numerator has one sign. Otherwise write $k=-b$, $b>2m$, and $w=1-2m/b$. Vanishing imaginary part requires $w$ to be the mean of $v^2$ under the weights $\dd\eta=v\dd h/|b^2v^2-z|^2$. The real part then gives
+\[
+ 1=2b^3\int(v^2-w)^2\dd\eta
+ \le 2b^3\int(v^2-\Re z/b^2)^2\dd\eta\le2m/b<1 .
+\]
+Thus all growing roots have $\omega=i\gamma$ with $\gamma>0$. Replacing negative $k$ by $|k|$ increases or preserves the right side of (1) at fixed $\gamma$. It then decreases to zero at increasing $\gamma$, giving at least as much growth.
+
+\subt{Flux weighting}
+Put $\nu=v h/m$ on $(0,1]$. It is a probability with mean $a=1/2$ and
+\[
+ \int v^{-1}\dd\nu\le 1/m .
+\]
+Conversely use $h=m\nu/v$ there and put the leftover mass at zero. For $k\ge0$ write $r=k/\gamma$, $Y=\gamma/m$. Then (1) becomes $\int K_Y(r,v)\dd\nu=Y^2$, where
+\[
+ K_Y(r,v)=\frac{4+2rY(1-v^2)}{1+r^2v^2},\qquad r\ge0 .
+\]
+For fixed $r$ the ratio of the integral to $Y^2$ decreases strictly from infinity to zero. Hence $\Gamma(h)/m$ is the least $Y>0$ for which the integral is at most $Y^2$ for every $r\ge0$.
+\page{3 \quad The relaxed optimum}
+Drop the bound on $\int v^{-1}\dd\nu$ and minimize $Y$ under the scalar constraints over all probabilities on $[0,1]$ of mean $a$. Temporarily call the resulting value $y$ as well. Section 12 will prove equality with the infimum in Section 1. Both the relaxed and finite-$m$ minima exist. Indeed $K_Y(r,v)$ is continuous at each fixed $r$ and the inverse moment is lower semicontinuous if its integrand is $+\infty$ at zero. Probabilities on the unit interval are weakly compact, and $\delta_a$ gives a finite upper bound for both problems. A feasible measure has no atom at zero by taking $r\to\infty$.
+
+Here and below a subscript on $K$ denotes the trial growth. The elementary certificates in Section 4 give
+\[
+ 2.459<y<2.465.
+\]
+Fix a relaxed minimizer $\nu$. There are $c>0$ and a probability $\tau$ supported on $r\ge r_0>0$ such that
+\[
+ D(v)=\int K_y(r,v)\dd\tau(r)-y^2+c(v-a)\ge0\quad(0<v\le1),         \tag{2}
+\]
+with equality on $\operatorname{supp}\nu\cap(0,1]$. The primal constraint is an equality on $\operatorname{supp}\tau$.
+
+\subt{Proof of the dual assertion}
+Take trial levels $Y\uparrow y$ above $2.459$. All $r$ sufficiently near zero satisfy the constraints strictly for all probabilities by the elementary numerator bound. Choose a common $r_0$. By compactness finitely many remaining constraints are already infeasible at each $Y$. Their joint range at fixed mean is compact convex and disjoint from the lower orthant with corner $(Y^2,\ldots,Y^2)$. Separation gives a convex combination of their kernels whose integral exceeds $Y^2$ for every such probability. Its minimum as a function of prescribed mean is convex and finite on $[0,1]$. A supporting line at $a$ gives (2) at level $Y$, by evaluating at point masses.
+
+The slopes are bounded by testing $v=1/4,3/4$, since $K_Y$ is bounded there uniformly in $r$. Pass to a subsequential limit of the slopes and the dual probabilities on $[r_0,\infty]$. At fixed positive $v$ the kernel extends continuously to zero at $r=\infty$. Integrating (2) against $\nu$ and reversing order now excludes any dual mass at infinity and forces both equalities by continuity away from zero. The integral in (2) is strictly decreasing in $v>0$. At an interior contact, which exists by the mean and absence of mass at zero, differentiation shows $c>0$.
+
+\page{4 \quad Finite rational bounds}
+Write $l=2459/1000$ and $h_*=493/200$. All decimal entries below are exact. The script \texttt{certify.py} checks these inequalities with rational arithmetic.
+
+\subt{Lower bound}
+Use this trial dual probability $\tau_*$
+\[
+\begin{array}{c|rrrr}
+ r&1.33&11.66&83&590\\
+ \text{mass}&0.97999&0.0196&0.00040&0.00001
+\end{array}
+\]
+For every $0\le v\le1$,
+\[
+ \int K_l(r,v)\dd\tau_*(r)-l^2+11.345(v-1/2)>0.
+\]
+Integrating proves $y>l$.
+
+\subt{Upper and slope bounds}
+For the first row of the following table take $Y=h_*$, and for the second $Y=l$. A trial probability $\lambda$ with mean $b$ has mass $p$ at $x$ and the rest at $(b-px)/(1-p)$. The following data satisfy $\int K_Y\dd\lambda<Y^2-g$ for all $r\ge0$.
+\[
+\begin{array}{c|rrr}
+ b&x&p&g\\\midrule
+ 0.50&0.075&0.15&0\\
+ 0.54&0.093&0.173&0.4
+\end{array}
+\]
+The first constraint is strict uniformly because its left side tends to zero at infinity, giving $y<h_*$. In the second row the bound remains valid at $Y=y$, since $K_Y/Y^2$ is decreasing. Integrating (2) against the second trial thus gives $c>10$.
+
+\subt{An auxiliary inequality}
+For $l\le Y\le h_*$ and $r>0$ we also use
+\[
+ \frac{Yr+1}{2+Y(r+1/r)}\le 0.311+0.22r .                          \tag{3}
+\]
+After clearing the denominator it is enough to check the two $Y$ endpoints by linearity.
+
+All tests clear positive denominators. On the half-line the program substitutes $r=t/(1-t)$ and multiplies by $(1-t)^d$ for polynomial degree $d$. For positivity on the unit interval it uses the Bernstein basis of degree $d$. Positive coefficients suffice by the partition of unity, and interval subdivision at the midpoint uses repeated averaging. A depth limit rejects inconclusive inputs. The independent numerical examples are not needed for these bounds.
+\page{5 \quad Why the relaxed optimum needs infinitely many beams}
+The function $D$ is real analytic for positive $v$. Indeed
+\[
+ K_y(r,v)=\frac{L(r)}{1+r^2v^2}-\frac{2y}{r},
+ \qquad L(r)=4+2y(r+1/r).
+\]
+For $r\ge r_0$ this is uniformly bounded on compact sets in $\Re v>0$. The integral part tends to a constant as $v\to+\infty$, so $D$ is not identically zero. Hence the support is discrete away from zero. We next rule out a finite support.
+
+Suppose $\nu$ has $N$ atoms at $0<v_1<\cdots<v_N\le1$. Then
+\[
+ P(r)=y^2-\int K_y(r,v)\dd\nu(v)
+\]
+is nonnegative on $[0,\infty)$ and has numerator degree $2N$. Each of its positive zeros is at least double. Thus $\tau$ is supported on $M\le N$ points $r_j>0$. Put $b_j=1/r_j$. The monic polynomial
+\[
+ T(v)=D(v)\prod_{j=1}^M(v^2+b_j^2)/c
+\]
+has degree $2M+1$ and odd part $v\prod_j(v^2+b_j^2)$. Each interior $v_i$ is at least a double root. If $v_N=1$ is simple, the polynomial must also have a root above one because it is negative just to the right of one and monic. Thus $M=N$. All positive zeros of $P$ have been counted and
+\[
+ P(r)=y^2\prod_j(r-r_j)^2\Big/\prod_i(r^2+1/v_i^2).
+\]
+Put $z=\sqrt{1-4/y^2}$ and $B=\int v^2\dd\nu$. Constant and linear terms at zero give
+\[
+ \prod_i v_i^2\Big/\prod_j b_j^2=z^2,\qquad
+ \sum_j b_j=\frac{y(1-B)}{y^2-4}.
+\]
+By convexity of $K_y$ as a function of $v^2$, replacing all velocities by $\sqrt B$ still satisfies every kernel inequality. For a single velocity this requires $y\ge(1+B)/\sqrt B$, by maximizing the quadratic $4+2ry(1-B)-y^2(1+r^2B)$. Hence $B\ge(1-z)/(1+z)$ and
+\[
+ \sum_j b_j^2\le\left(\sum_j b_j\right)^2
+ \le\frac{1-z}{(1+z)z^2}<\frac1{z^2}.                                 \tag{4}
+\]
+
+\page{6 \quad The contradiction and finite flux}
+If $v_N<1$, then $T=(v+w)\prod_i(v-v_i)^2$ for $w\ge0$ by nonnegativity at zero. Its linear coefficient cannot exceed $\prod_i v_i^2$, contradicting the required $\prod_j b_j^2$.
+
+If $v_N=1$, the factorization is
+\[
+ T=(v+w)(v-e)(v-1)\prod_{i<N}(v-v_i)^2,\qquad w\ge0,\quad e\ge1 .
+\]
+Indeed take $e=1$ for a repeated endpoint root or the additional root above one, and use the sign at zero for the remaining linear factor. Its coefficient of $v$ now requires
+\[
+ e\left(1-w\left[1+2\sum_{i<N}1/v_i\right]\right)-w=1/z^2.
+\]
+In particular $e>w$. The coefficient two below the leading one is the second elementary symmetric sum in the roots. The three roots $-w,e,1$ contribute $e-w-ew\ge1/z^2$ and have positive sum. All other contributions are nonnegative. This contradicts (4), since the odd part requires that coefficient to be $\sum_j b_j^2$.
+
+Consequently the support of $\nu$ accumulates at zero. The dual support is unbounded since a finite dual would give only finitely many zeros of $D$, and every compact interval contains finitely many active $r$ by analyticity of $P$ there and $P(0)>0$. If the inverse moment of $\nu$ were finite, the bound $K_y\le4+y/v$ and dominated convergence would give $P(r)\to y^2$. Thus every relaxed minimizer has infinite inverse moment. This already proves $Y_m>y$ at every positive flux.
+
+\subt{Finite flux has a unique minimizing law}
+Here are additional details for fixed $m$. For an optimal $\nu_m$ the active set of $r$ at $Y_m$ is finite and nonempty by the same analyticity and tail bound. No admissible competing law can decrease all active integrals strictly. Otherwise a small convex interpolation gives a uniform strict improvement by continuity on a compact interval and uniform slack for the two tails, allowing a decrease of the level. Separation gives a probability $\tau_m$ on the active set such that $\nu_m$ minimizes the average of the kernels, denoted $U(v)$, at the given mean and inverse moment budget.
+
+The minimum of $\int U$ as a function of mean and inverse moment budget is convex and finite on the open region $0<a'<1$, budget $>1/a'$. A supporting plane with budget slope $-\lambda\le0$ gives
+\[
+ U(v)+c_m(v-a)+\lambda(1/v-1/m)\ \ge\ Y_m^2,\qquad 0<v\le1 .
+\]
+Use point masses by approach from larger budgets and continuity in $v$. Equality holds on the support, with $\lambda>0$ since otherwise the bound applies to the relaxed problem as well.
+\page{7 \quad Beam count and a logarithmic coordinate}
+It follows that $\int v^{-1}\dd\nu_m=1/m$, so no mass of $h$ is shared at zero. If $\tau_m$ has $M$ support points, clearing denominators, including $v$, gives a nonzero polynomial of degree at most $2M+2$ by $\lambda>0$. Interior contacts are double or higher, so $\nu_m$ has $N\le M+1$ atoms.
+
+For two minimizers apply this argument to their mean, so the contact count bounds the union of their supports. At each dual point $r_j$ both primal integrals attain $Y_m^2$ with zero derivative. Hence the difference of the two functions $\int(1+\xi v^2)^{-1}\dd\nu_m$ has double zeros at $\xi=r_j^2$ by the expression with $L(r)$ on page 5, using $Y_m$ in place of $y$. Its numerator has degree at most $N-1$ so it vanishes identically. Partial fractions give equality of the laws. Testing at $r=1/v_i$ bounds each atom of mass $w_i$ by
+\[
+ w_i/v_i\le Y_m^2/[2v_i+Y_m(1-v_i^2)]\le Y_m^2/2 .
+\]
+Since $Y_m\le5/2$ from the single velocity $1/2$, this gives $N\ge8/(25m)$.
+
+\subt{The two limiting measures}
+Return to the relaxed problem. As contacts of (2) accumulate at zero and $K_y$ increases as $v$ decreases, monotone convergence gives
+\[
+ D(0+)=0,\qquad 4+2y\int r\dd\tau=y^2+ca .
+\]
+Use $x=-\log v$, $t=\log r$ and push forward $\dd\nu/v$ to a measure $p$ on $x\ge0$ and $rL(r)\dd\tau/(2c)$ to $q$ on $t\ge\log r_0$. With $K(s)=\operatorname{sech}s$, substitution gives
+\[
+ A=K*p\le F(t)=\frac{y^2\ee^t+2y}{2+2y\cosh t},\qquad
+ B=K*q\le1\quad (x\ge0).
+\]
+Indeed $A=2r\int(1+r^2v^2)^{-1}\dd\nu$, and $D(v)=cv(1-B(x))$. Equality holds in the first inequality on the support of $q$ and in the second on the support of $p$. The function $F$ increases strictly to $y$. Both measures have uniformly bounded mass on unit intervals, by the convolution bounds and local finiteness on the bounded negative part of the $t$ axis.
+
+\page{8 \quad A strictly positive limit across any distant cut}
+The derivatives in the convolution formulas converge locally uniformly by exponential decay. On the support of $q$ we have $A'=F'$ and on the positive support of $p$ we have $B'=0$. At $x=0$ a contact gives $B'(0)\le0$. For $T>0$ form
+\[
+ J(T)=p(\{0\})B'(0)+\int_{t\le T} F'(t)\dd q(t).
+\]
+This is the sum of $\int_{x\le T} B'\dd p$ and $\int_{t\le T} A'\dd q$. By oddness of $K'$ the contributions from pairs both to the left cancel. Thus
+\[
+ J(T)=\iint_{\min(x,t)\le T<\max(x,t)}
+ |K'(x-t)|\dd p(x)\dd q(t)\ge0 .                                     \tag{5}
+\]
+The expression is uniformly bounded by summing over unit intervals. Since $F'>0$ and the dual has unbounded support, $J(T)$ increases to a strictly positive limit $yj$.
+
+\subt{A strict upper bound on $j$}
+Differentiating $F$ and using the definition of $q$ gives
+\[
+ j\le\frac1y\int F'\dd q
+ =\frac{2y}{c}\int\frac{yr+1}{2+y(r+1/r)}\dd\tau .
+\]
+By (3), the formula for $\int r\dd\tau$, $a=1/2$ and $c>10$,
+\[
+ j\le0.11+\frac{2y(0.311)+0.22(y^2-4)}{c}<0.31<1/\pi .               \tag{6}
+\]
+The strict inequality will exclude a uniform continuous measure in the limit.
+
+\subt{Translating toward small velocity}
+For any sequence $T_n\to+\infty$, view the measures $p/y$ and $q$ in coordinates translated by $-T_n$. By the unit interval bounds they have a simultaneous vaguely convergent subsequence on the whole real line. Denote its limits by $P,Q$. Convolution against $K$ converges locally uniformly, even on compact subsets of $|\Im z|<\pi/2$, by the uniform bounds on the exponential tails. Hence
+\[
+ K*P,\ K*Q\ \le1,\qquad
+ K*P=1\text{ on }\operatorname{supp}Q,\quad
+ K*Q=1\text{ on }\operatorname{supp}P .
+\]
+Every support point is approached by support points along the sequence. At any cut avoiding atoms of both limits, the integral in (5) with $P,Q$ equals $j$, by truncation and passage to the limit. In particular neither measure is zero.
+\page{9 \quad Equality of the translated limits}
+The kernel $K$ is strictly positive definite. With the Fourier convention $\exp(-i\xi x)$ its transform is $\pi\operatorname{sech}(\pi\xi/2)$, obtained by integrating around a rectangle of height $i\pi$ and taking the residue at $i\pi/2$.
+
+Let $\mu=P-Q$. The two contact conditions imply $(K*\mu)\dd\mu\le0$ as a measure. Fix a compactly supported smooth real cutoff $\eta$ equal to one on $[-1,1]$ and put $\eta_R(x)=\eta(x/R)$. By polarization,
+\[
+ \begin{split}
+ 0\le \int (K*(\eta_R\mu))\eta_R\dd\mu
+ &\le\frac12\iint(\eta_R(x)-\eta_R(t))^2 K(x-t)\dd|\mu|(x)\dd|\mu|(t)\\
+ &=O(R^{-1}).
+ \end{split}                                                          \tag{7}
+\]
+Indeed expanding the square gives the energy as $\int\eta_R^2(K*\mu)\dd\mu$ minus the signed double integral with half the squared difference. At least one variable is in a region of length $O(R)$, the squared difference is at most $C|x-t|^2/R^2$, and the second moment of the kernel against translates of $|\mu|$ is uniformly bounded. Cauchy--Schwarz in the positive definite form against any point mass yields $K*\mu=0$ after letting $R\to\infty$. Since $\mu$ is tempered and $\widehat K$ is nowhere zero, local division on compactly supported test functions gives $\mu=0$.
+
+Write $P=Q$ and $U=K*P$. Then $U\le1$ on the line, with equality on the support. If $U$ were identically one, Fourier injectivity and $\int K=\pi$ would imply $P=\dd x/\pi$. The cut integral for this measure is
+\[
+ \frac{2}{\pi^2}\int_0^\infty s(-K'(s))\dd s=1/\pi ,
+\]
+contradicting (6). Thus the support is discrete by analyticity.
+
+In fact the number of sites per unit interval is uniformly bounded. Otherwise a further translation and subsequence gives a limit with arbitrarily many zeros of $U_n-1$ in a fixed compact interval, where $U_n$ are the translated convolutions. Local complex uniform convergence and the isolated-zero theorem (or the argument principle on a surrounding rectangle) force the limit to be identically one, again impossible by the cut integral. Here at each cut without limiting atoms one may choose nearby cuts avoiding the countable sets of atoms before passage to the limit. Finally the gaps between sites are uniformly bounded, since in the middle of an arbitrarily long empty interval the cut integral tends to zero by exponential decay. The support therefore extends to both infinities.
+
+\page{10 \quad Equal spacing from the boundary phase}
+Write the support as $s_i$ in increasing order, $i\in\mathbb Z$, with masses $w_i>0$. In the strip $|\Im z|<\pi/2$ we have $\Re U(z)>0$ since every translate of $\operatorname{sech}$ has positive real part. Therefore
+\[
+ \Phi(z)=\frac{1-U(z)}{1+U(z)}
+\]
+is bounded by one in modulus. Each $s_i$ gives at least a double zero since $U$ touches one there. On the upper boundary, between consecutive sites,
+\[
+ U(x+i\pi/2)=-i\sum_i w_i\operatorname{csch}(x-s_i).
+\]
+The real sum decreases from positive to negative infinity. Hence the phase of $\Phi$ decreases by $2\pi$. The series is locally meromorphic across the boundary by exponential decay, and the simple poles of $U$ there give removable points of $\Phi$ with value $-1$.
+
+For any finite subset of sites, divide $\Phi$ by the product of the corresponding $\tanh^2((z-s_i)/2)$. The quotient remains bounded in modulus by one by repeated Schwarz lemma, since the unsquared factor maps the strip conformally onto the disk. On the upper boundary the quotient has modulus one, so its phase is nonincreasing by the Cauchy--Riemann equations applied to its local logarithm. The phase decrease per unit length of each squared factor is $2K(x-s_i)$ by differentiation. Letting the finite subsets grow yields
+\[
+ \sum_j\int_{s_i}^{s_{i+1}}2K(x-s_j)\dd x\le2\pi .
+\]
+Put $\theta(d)=2\int_d^\infty K(x)\dd x$ for $d\ge0$, and
+\[
+ H_i=\sum_{j<i}\theta(s_i-s_j)-\sum_{j>i}\theta(s_j-s_i).
+\]
+The last display of integrals has left side $2\pi-(H_{i+1}-H_i)$, as follows by separating the two endpoint contributions from the tails. Thus $H_i$ is nondecreasing. Its sum over any finite block of consecutive indices is bounded independently of the block. The internal pairs cancel and the remaining terms cross one of the two boundaries, giving a uniform bound by the local count estimate and exponential decay. On a doubly infinite index set this forces $H_i=0$ for every $i$.
+
+\subt{The gaps are harmonic for a positive averaging rule}
+Writing $d_i=s_{i+1}-s_i$, subtract the equilibrium equation $H_i=0$ from $H_{i+1}=0$ after shifting the summation index by one. For $j\ne i$ the two separations have the same sign. The mean value integral gives
+\[
+ \sum_{j\ne i} c_{ij}(d_i-d_j)=0,\quad
+ c_{ij}=\int_0^1 2K((1-t)(s_i-s_j)+t(s_{i+1}-s_{j+1}))\dd t .
+\]
+\page{11 \quad A unique lattice scale}
+The coefficients are positive, symmetric and bounded by $C\exp(-c|i-j|)$ by the uniform bound on the number of sites per interval. Multiply each equation by $\eta_R(i)^2 d_i$ and sum. Symmetrization gives
+\[
+ \sum_{i,j}c_{ij}(\eta_R(i)d_i-\eta_R(j)d_j)^2
+ =\sum_{i,j}c_{ij}d_i d_j(\eta_R(i)-\eta_R(j))^2=O(R^{-1}),
+\]
+with diagonal terms omitted, by bounded gaps and the estimate as in (7). Every fixed pair must have equal gaps, hence $s_i=s_0+i h$ with $h>0$.
+
+The masses are constant and equal to
+\[
+ f(h)=1/C(h),\qquad C(h)=\sum_{n\in\mathbb Z} K(nh).
+\]
+Indeed this constant mass gives convolution value one on the lattice. The difference from $P$ is supported on that lattice with convolution zero there, so (7) applies again. The cut identity now reads
+\[
+ j=2 f(h)^2\sum_{n\ge1} n(-K'(nh))=f'(h).
+\]
+In particular the spacing can be recovered from $j$, as we show next.
+
+\subt{Strict concavity}
+Poisson summation gives $C(h)=(\pi/h)C(\pi^2/h)$, or $f(h)=(h/\pi)f(\pi^2/h)$. Twice differentiating shows the second derivatives at these two arguments have the same sign. For $h\ge\pi$ put $Z=2\sum_{n\ge1} n^2 K(nh)$. Then
+\[
+ C''\ge(1-2K(\pi)^2) Z,\qquad
+ C'^2\le (C-1)Z,\qquad C-1\le4/(\ee^\pi-1)<0.181 .
+\]
+These follow from $K''=K(1-2K^2)$, $|K'|\le K$ and Cauchy--Schwarz. Thus $CC''>2C'^2$ and $f''<0$ everywhere. This proves uniqueness of the spacing.
+
+All simultaneous limits in Section 8 are therefore translates of the same lattice with the same mass. It follows that
+\[
+ p([0,T])/T\to y f(h)/h,\qquad q([0,T])/T\to f(h)/h .
+\]
+For clarity, the mass of a fixed interval of length $R$ sufficiently far to the right is between $(R/h-2)f(h)$ and $(R/h+2)f(h)$ for $q$ and $p/y$. Otherwise take a subsequential limit and bound the open and closed interval masses there. Tiling with half-open intervals and then increasing $R$ proves the limits.
+
+\page{12 \quad The exponential rate}
+Put $b=y f(h)/h$. We show
+\[
+ \lim_{m\downarrow0}-m\log(Y_m-y)=\frac{2}{b}=:\kappa .             \tag{8}
+\]
+This identifies the relaxed minimum with the infimum of Section 1. The formula implies that the value $b$ is the same for any choice of optimal primal and dual pair.
+
+\subt{An upper bound on the gap}
+Fix $0<\epsilon<1$ and set $T=(1-\epsilon)/(bm)$, $d=\exp(-T)$. From $p$ having bounded mass on unit intervals, $\nu((0,d))=O(d)$ by summing $\exp(-x)\dd p(x)$ beyond $T$. Push all this subthreshold mass up to $d$. Every kernel integral decreases or stays the same and the mean rises by $O(d^2)$. Mix with mass at $a/2$ in proportion $O(d^2)$ to restore the mean. The kernel at $a/2$ is uniformly bounded over $r$, so this costs at most $O(d^2)$ at level $y$. The inverse moment is at most $p([0,T])+O(1)<1/m$ for small $m$. Since $K_Y/Y^2$ at $Y>y$ is at most $y/Y$ times its value at $y$, a level increase $O(d^2)$ suffices. Thus $Y_m-y\le C\exp(-2T)$.
+
+\subt{The reverse bound}
+Write $\Delta=Y_m-y$ and take a finite-flux minimizer with measure $p_m$ in the logarithmic coordinate, of total mass at most $1/m$. Put $A_m=K*p_m$. Then $A_m\le F_{Y_m}\le F+C\Delta$, using the uniform derivative bound in the growth parameter in Section 7's rational formula. Integrating (2) against $\nu_m$ and using $r=\exp t$ gives
+\[
+ \int\ee^{-2t}(F(t)-A_m(t))\dd q(t)
+ =\frac1c\int\left(y^2-\int K_y(r,v)\dd\nu_m(v)\right)\dd\tau(r)\le0.
+\]
+Since the support of $q$ is bounded below and has bounded mass per unit interval, the weighted positive part costs at most $C\Delta$. For $T=\frac12\log(1/\Delta)$,
+\[
+ \frac1m\ \ge\ \int B\dd p_m=\int A_m\dd q
+ \ \ge\ \int_0^T F\dd q-C
+ = bT+o(T).
+\]
+Here $\Delta\to0$ by the upper bound and $F(t)-y$ decays exponentially at positive infinity. This proves the reverse inequality for (8) after letting $\epsilon\downarrow0$ in the construction.
+\page{13 \quad Numerical checks and the remaining question}
+The preceding results prove the existence of a sharp exponential rate. The unresolved limit can be written in two equivalent ways:
+\[
+ \lim_{m\downarrow0}\ee^{\kappa/m}(Y_m-y)\in(0,\infty),
+ \qquad
+ \lim_{m\downarrow0}\left[\log(Y_m-y)+\kappa/m\right]\in\R .
+\]
+A solution can establish either limit or prove that no finite positive prefactor exists. No claim about the presence or absence of persistent oscillations is made here.
+
+For a fixed optimal relaxed pair, translated limits near small velocities are determined up to a common shift. Their average mass fixes the exponent. A constant prefactor would require information about how the finite-flux distributions adjust near their smallest velocity and about the phase of the lattice relative to this cutoff. The estimates of Section 12 discard such information.
+
+\subt{An illustrative trial}
+Take four positive velocities $v=(0.578,0.087,0.012,0.0017)$, with masses in $\nu$ given by $w_3=1.48v_3$, $w_4=1.91v_4$ and the remaining two fixed by total mass one and mean $1/2$. Set $m=1/\sum w_i/v_i$ and $h_i=m w_i/v_i$. This gives $m\simeq0.1563043$. The positive branch of (1) parameterized by $r=k/\gamma$ is plotted below. The four peaks are close in height despite their widely separated wave numbers.
+
+\begin{center}
+\includegraphics[width=.99\linewidth]{peaks.png}
+\end{center}
+The program \texttt{independent.py} solves the quadratic in $Y$ for each $r$. At the four selected peaks it also diagonalizes the original eight-beam matrix with signed masses and checks the imaginary eigenfrequency. It tests negative wave numbers, the zero mode and several values of the lattice identities. This trial illustrates scale separation. Its optimality is not assumed.
+
+\page{14 \quad Prior work and limitations}
+\subt{Flavor evolution}
+D. F. G. Fiorillo and G. G. Raffelt, \href{https://arxiv.org/abs/2406.06708v3}{Theory of neutrino fast flavor evolution. Part I. Linear response theory and stability conditions}. See Sections 2 and 3 for the kinetic setting. Our use of the fast, collisionless linearized equation omits nonlinear saturation, hydrodynamic feedback and flavor evolution of the background itself.
+
+J. Tsuzurugi, \href{https://doi.org/10.5281/zenodo.24767429}{Which Fast Neutrino Flavor Instabilities Are Compatible with Angular Transport Moments?}, version 16, Sections II--V. The axial moment formulation, extremal examples at prescribed wave numbers, exact shifted zero-mode information and a common instability band are directly relevant. Our optimization concerns the minimum over backgrounds of their individual peaks over \emph{all} real axial wave numbers. We specialize to reflected populations, a hemispheric support restriction and a small-flux family.
+
+M. Sujan Islam et al., \href{https://arxiv.org/abs/2612.22528v2}{Closure-Free Bounds on Fast Neutrino Flavor Growth over Three-Dimensional Wavevectors}, especially Eqs.~(2.3)--(2.5) and Theorem 1. Their grouped ceiling optimizes the attainable growth from above with unrestricted wavevector directions. Equation (1) here follows by restricting to axial modes and using oddness of $G$.
+
+\subt{Distinct moment questions}
+Two other related questions ask about the \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/3355}{largest possible growth under a density cap at equal group flux}, and the \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/3394}{largest hidden growth at one shifted wave number under accurate higher-moment constraints}. The order of optimization is different here. An admissible background producing a large rate need not force that rate on another background with the same supplied moments. Similarly an extremum at a fixed $k$ gives no upper estimate on the peak for that background.
+
+\subt{Scope of the result}
+This is a worst-case guarantee within a specified angular geometry. The allowed atomic angular distributions need not be good models of a particular emitting region. The model allows arbitrarily short spatial scales and requires linear modes to be independent of azimuth. Adding a wave number cutoff, extending the test to all three-dimensional perturbations or requiring a smooth collisionally maintained background could alter the asymptotics.
+
+The bounds, limiting lattice argument and exponential reduction are proposed for independent review. The supplied exact arithmetic checks only the finite inequalities used in Sections 4 and 8. We found no determination of the prefactor in the work surveyed.
+\end{document}
